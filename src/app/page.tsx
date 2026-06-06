@@ -53,16 +53,62 @@ export const metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: "MORI CAFE 森咖啡",
+  description:
+    "MORI CAFE 森咖啡 - 一杯咖啡，一段时光。杭州精品咖啡店，提供手冲咖啡、拿铁、抹茶拿铁、手作甜品。",
+  url: "https://mori-cafe.vercel.app",
+  telephone: "+86-571-8888-6666",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "文三路 268 号 102 室",
+    addressLocality: "杭州市",
+    addressRegion: "浙江省",
+    postalCode: "310000",
+    addressCountry: "CN",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 30.27,
+    longitude: 120.13,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "21:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday", "Sunday"],
+      opens: "09:00",
+      closes: "22:00",
+    },
+  ],
+  image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80",
+  priceRange: "¥32-¥45",
+  servesCuisine: ["Coffee", "Dessert", "Light Meal"],
+};
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Menu />
-      <Gallery />
-      <Contact />
-      <Footer />
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main className="min-h-screen">
+        <Navbar />
+        <Hero />
+        <About />
+        <Menu />
+        <Gallery />
+        <Contact />
+        <Footer />
+      </main>
+    </>
   );
 }

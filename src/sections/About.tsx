@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function About() {
   return (
     <section id="about" className="py-28 md:py-36 bg-cream">
@@ -6,10 +8,13 @@ export default function About() {
           {/* Image */}
           <div className="relative group">
             <div className="rounded-[2rem] overflow-hidden shadow-2xl shadow-brown-deep/10">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80"
                 alt="咖啡制作"
+                width={800}
+                height={580}
                 className="w-full h-[450px] md:h-[580px] object-cover group-hover:scale-105 transition-transform duration-700"
+                priority
               />
             </div>
             {/* Decorative elements */}

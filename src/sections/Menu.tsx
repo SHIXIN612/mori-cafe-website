@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const menuItems = [
   {
     name: "拿铁咖啡",
@@ -75,9 +77,11 @@ export default function Menu() {
               className="group bg-cream rounded-[2rem] overflow-hidden shadow-lg shadow-brown-deep/5 hover:shadow-2xl hover:shadow-brown-deep/10 transition-all duration-500 hover:-translate-y-3"
             >
               <div className="relative h-72 overflow-hidden">
-                <img
+                <Image
                   src={item.image}
                   alt={item.name}
+                  width={600}
+                  height={400}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 {/* Price badge */}

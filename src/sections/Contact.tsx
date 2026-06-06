@@ -16,7 +16,12 @@ export default function Contact() {
         {/* Info cards */}
         <div className="grid md:grid-cols-3 gap-8 mb-16">
           {/* Address */}
-          <div className="bg-cream rounded-[2rem] p-10 text-center shadow-lg shadow-brown-deep/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group">
+          <a
+            href="https://uri.amap.com/marker?position=120.13,30.27&name=MORI%20CAFE%20森咖啡"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-cream rounded-[2rem] p-10 text-center shadow-lg shadow-brown-deep/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group block"
+          >
             <div className="w-16 h-16 bg-gradient-to-br from-brown-light/40 to-brown-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
               <svg
                 className="w-7 h-7 text-brown-accent"
@@ -46,7 +51,8 @@ export default function Contact() {
               <br />
               文三路 268 号 102 室
             </p>
-          </div>
+            <p className="text-brown-accent text-xs mt-3 tracking-wider">点击打开地图 &rarr;</p>
+          </a>
 
           {/* Hours */}
           <div className="bg-cream rounded-[2rem] p-10 text-center shadow-lg shadow-brown-deep/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group">
@@ -73,10 +79,14 @@ export default function Contact() {
               <br />
               周末及节假日：09:00 - 22:00
             </p>
+            <p className="text-brown-accent text-xs mt-3 tracking-wider">全年无休</p>
           </div>
 
           {/* Phone */}
-          <div className="bg-cream rounded-[2rem] p-10 text-center shadow-lg shadow-brown-deep/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group">
+          <a
+            href="tel:+8657188886666"
+            className="bg-cream rounded-[2rem] p-10 text-center shadow-lg shadow-brown-deep/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 group block"
+          >
             <div className="w-16 h-16 bg-gradient-to-br from-brown-light/40 to-brown-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
               <svg
                 className="w-7 h-7 text-brown-accent"
@@ -100,19 +110,20 @@ export default function Contact() {
               <br />
               微信：MoriCafe_HZ
             </p>
-          </div>
+            <p className="text-brown-accent text-xs mt-3 tracking-wider">点击拨打电话 &rarr;</p>
+          </a>
         </div>
 
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
           <a
-            href="#"
+            href="tel:+8657188886666"
             className="w-full sm:w-auto px-10 py-4 bg-brown-accent text-cream rounded-full hover:bg-brown-hover hover:shadow-xl hover:shadow-brown-accent/20 transition-all duration-300 text-center tracking-[0.2em] text-sm font-medium"
           >
             预约座位
           </a>
           <a
-            href="https://maps.google.com"
+            href="https://uri.amap.com/marker?position=120.13,30.27&name=MORI%20CAFE%20森咖啡&callnative=1"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-10 py-4 border-2 border-brown-accent text-brown-accent rounded-full hover:bg-brown-accent hover:text-cream hover:shadow-xl hover:shadow-brown-accent/20 transition-all duration-300 text-center tracking-[0.2em] text-sm font-medium"

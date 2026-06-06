@@ -1,14 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 export default function Hero() {
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setLoaded(true);
-  }, []);
-
   return (
     <section
       id="home"
@@ -31,11 +21,7 @@ export default function Hero() {
       <div className="absolute bottom-32 right-16 w-20 h-20 border border-cream/10 rounded-full animate-float" style={{ animationDelay: "2s", animationDuration: "8s" }} />
 
       {/* Content */}
-      <div
-        className={`relative z-10 text-center px-4 max-w-4xl mx-auto transition-all duration-1000 ${
-          loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
+      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         <p className="text-cream-dark/70 text-xs md:text-sm tracking-[0.5em] uppercase mb-8 animate-fade-in-down" style={{ animationDelay: "0.2s" }}>
           Since 2018 &middot; Hangzhou
         </p>

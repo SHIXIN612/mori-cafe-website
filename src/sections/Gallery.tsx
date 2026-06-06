@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const galleryImages = [
   {
     src: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80",
@@ -51,9 +53,11 @@ export default function Gallery() {
               key={index}
               className={`${img.span} rounded-[2rem] overflow-hidden shadow-lg shadow-brown-deep/5 group cursor-pointer relative`}
             >
-              <img
+              <Image
                 src={img.src}
                 alt={img.alt}
+                width={800}
+                height={600}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               {/* Hover overlay */}

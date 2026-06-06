@@ -27,6 +27,8 @@ export default function Navbar() {
           ? "bg-cream/95 backdrop-blur-lg shadow-lg shadow-brown-deep/5"
           : "bg-transparent"
       }`}
+      role="navigation"
+      aria-label="主导航"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 md:h-24">
@@ -38,11 +40,12 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden md:flex items-center space-x-10" role="menubar">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
+                role="menuitem"
                 className="relative text-brown-medium hover:text-brown-accent transition-colors duration-300 text-sm tracking-widest uppercase group"
               >
                 {link.label}
@@ -55,13 +58,16 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-brown-deep hover:text-brown-accent transition-colors duration-300"
-            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "关闭菜单" : "打开菜单"}
           >
             <svg
               className="w-7 h-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               {isOpen ? (
                 <path
@@ -85,6 +91,9 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-menu"
+        role="menu"
+        aria-hidden={!isOpen}
         className={`md:hidden overflow-hidden transition-all duration-500 ${
           isOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
         }`}
@@ -94,6 +103,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              role="menuitem"
               onClick={() => setIsOpen(false)}
               className="block text-brown-medium hover:text-brown-accent hover:pl-2 transition-all duration-300 py-3 text-sm tracking-widest uppercase"
               style={{ transitionDelay: `${index * 50}ms` }}
